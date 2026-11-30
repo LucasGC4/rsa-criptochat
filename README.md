@@ -1,23 +1,33 @@
-# Práctica de Criptografía RSA — IMAT
+# RSA and an encrypted chat
 
-Repositorio de la práctica de criptografía para la asignatura de Matemática Discreta en el Grado en Ingeniería Matemática e Inteligencia Artificial (IMAT), ICAI — Universidad Pontificia Comillas (Curso 2026/2027).
+Discrete Mathematics coursework, IMAT degree (ICAI – Universidad Pontificia Comillas), academic year 2026/2027. Authors: María Caballo Calderón and Lucas García Cucala (group GP23A).
 
----
+An RSA cryptosystem written in Python, built on the modular-arithmetic library from the previous project: key generation, a padding scheme with random digits, encryption and decryption of integers and of strings character by character, and two attacks on RSA. It also includes an end-to-end encrypted chat ("criptochat") with a helper program to register users.
 
-## 👥 Integrantes
-* **Grupo:** GP23A
-* **Autores:**
-  * María Caballo Calderón
-  * Lucas García Cucala
+## What is in the repository
 
----
+Everything is in the `Entrega/` folder:
 
-## 📌 Resumen del Proyecto
+| File | Contents |
+|---|---|
+| `modular.py` | Modular-arithmetic library from the previous project. |
+| `rsa.py` | The RSA layer, built on `modular.py`: key generation, padding, encryption and decryption of integers and strings, and the two attacks. |
+| `registrarusuario.py` | Helper program to register chat users. |
+| `criptochat.py` | End-to-end encrypted chat. |
+| `probar_x.py` | Runs the chosen-plaintext attack on the ciphertext in `X.txt`. |
+| `X.txt` | Public key and ciphertext of user X. |
+| `tests/` | `pytest` tests. |
+| `pub_ejemplo.txt`, `priv_ejemplo.txt` | Example key files. |
+| `P2GP23A.pdf` | Project report. |
 
-Implementación de un sistema de cifrado RSA en Python (`rsa.py`) apoyado en la librería de aritmética modular de la práctica anterior (`modular.py`), y de un chat cifrado extremo a extremo (`criptochat.py`) con su programa auxiliar de alta de usuarios (`registrarusuario.py`).
+## How RSA is implemented
 
-Entre sus funcionalidades principales se incluyen la generación de claves RSA a partir de primos en un intervalo dado, el esquema de padding con cifras aleatorias, el cifrado y descifrado de enteros y de cadenas carácter a carácter, y dos ataques: recuperación de la clave privada mediante factorización de `n` (`romper_clave`) y ataque de texto claro elegido sobre cifrados sin padding (`ataque_texto_elegido`), usado para descifrar el criptograma del usuario X.
+- **Key generation.** RSA keys are generated from primes in a given interval.
+- **Padding.** Random digits are added to the message before encryption.
+- **Encryption and decryption.** Both work on integers and on strings, character by character.
 
-La carpeta `Entrega` incluye además los tests de `pytest`, los ficheros de ejemplo de claves y la memoria en PDF (`P2GP23A.pdf`).
+## Attacks implemented
 
----
+- **Breaking the private key** (`romper_clave`): recovers the private key by factorising `n`.
+- **Chosen-plaintext attack** (`ataque_texto_elegido`): works on ciphertexts produced without padding. It was used to decrypt user X's ciphertext.
+
